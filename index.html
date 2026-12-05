@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gachi Bomb - Текстурпак</title>
+    <style>
+        body { background-color: #111; color: white; font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; text-align: center; }
+        h2 { color: #ffaa00; }
+        textarea { width: 100%; max-width: 800px; height: 200px; background-color: #222; color: #00ff00; border: 2px solid #333; padding: 10px; border-radius: 8px; font-family: monospace; margin-bottom: 20px; resize: vertical; }
+        button { background-color: #ffaa00; color: #000; border: none; padding: 15px 40px; font-size: 20px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+        button:hover { background-color: #ffcc00; }
+        .success { background-color: #4CAF50 !important; color: white; }
+    </style>
+</head>
+<body>
+    <h2>Ваш текстурпак готов!</h2>
+    <p>Нажмите кнопку ниже, чтобы скопировать ссылку, или выделите текст вручную.</p>
+    
+    <textarea id="packText" readonly>
+😀https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/78e99f1c05e44997798fa2d7e9c0ca692bb836631db9d2fcd3c4b197af0a7b52-gachi_bomb5.png🔥https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/74333b6656d8a0430bfbecde070e76023bf352e7d66db36736aebdda4567d0cf-korzina_skin.png.png😅https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/box-2.png🦷https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/box-3.png💪https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/money-2.png👍https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/money.png🤴https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/box.png👽https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/cancel.png👾https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/gall.png🤖https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/home.png💩https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/koob.png👻https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/left.png💀https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/music.png👺https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/pause.png👹https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/photo.png👼https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/play.png🎃https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/plus.png😈https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/prichel.png👿https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/right.png🤡https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/settings.png👋https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/shop.png🤚https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/star.png🖖https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/zadn.png🎅https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/life-0.png🤶https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/life-3.png🧙‍♂️https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/internet-trye.png🌲https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/main_fon.png🏠https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/fon_to_game-svechenie-svechenie.png💧https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/custom_drop.png🧊https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/custom_drop2.png🖐️https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/pers.png🍫#000000🍅GACHI_BOMB
+    </textarea>
+    
+    <button onclick="copyText()" id="copyBtn">📋 СКОПИРОВАТЬ</button>
+
+    <script>
+        function copyText() {
+            var copyText = document.getElementById("packText");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value).then(() => {
+                var btn = document.getElementById("copyBtn");
+                btn.innerHTML = "✅ СКОПИРОВАНО!";
+                btn.classList.add("success");
+                setTimeout(function() { btn.innerHTML = "📋 СКОПИРОВАТЬ"; btn.classList.remove("success"); }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
