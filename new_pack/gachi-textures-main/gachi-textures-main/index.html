@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gachi Bomb - Текстурпак</title>
+    <style>
+        /* Светлая тема */
+        body { 
+            background-color: #f9f9f9; 
+            color: #111; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+            text-align: center; 
+            min-height: 100vh;
+            margin: 0;
+        }
+        h2 { 
+            color: #111; 
+            font-size: 24px;
+            margin-top: 40px;
+        }
+        p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        /* Стиль для поля с текстом (как карточка на Тильде) */
+        textarea { 
+            width: 90%; 
+            max-width: 600px; 
+            height: 200px; 
+            background-color: #ffffff; 
+            color: #333; 
+            border: 1px solid #e0e0e0; 
+            padding: 15px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            font-family: monospace; 
+            font-size: 14px;
+            margin-bottom: 25px; 
+            resize: vertical; 
+        }
+        
+        /* Черная кнопка, как на скриншоте */
+        button { 
+            background-color: #000000; 
+            color: #ffffff; 
+            border: none; 
+            padding: 16px 40px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        button:hover { 
+            background-color: #333333; 
+            transform: scale(1.05);
+        }
+        
+        /* Зеленая кнопка при успешном копировании */
+        button.success { 
+            background-color: #4CAF50 !important; 
+            color: white; 
+        }
+    </style>
+</head>
+<body>
+    <h2>Ваш текстурпак готов!</h2>
+    <p>Нажмите кнопку ниже, чтобы скопировать ссылку.</p>
+    
+    <textarea id="packText" readonly>
+😀https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/78e99f1c05e44997798fa2d7e9c0ca692bb836631db9d2fcd3c4b197af0a7b52-gachi_bomb5.png🔥https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/74333b6656d8a0430bfbecde070e76023bf352e7d66db36736aebdda4567d0cf-korzina_skin.png.png😅https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/box-2.png🦷https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/box-3.png💪https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/money-2.png👍https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/money.png🤴https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/box.png👽https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/cancel.png👾https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/gall.png🤖https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/home.png💩https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/koob.png👻https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/left.png💀https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/music.png👺https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/pause.png👹https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/photo.png👼https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/play.png🎃https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/plus.png😈https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/prichel.png👿https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/right.png🤡https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/settings.png👋https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/shop.png🤚https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/star.png🖖https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/zadn.png🎅https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/life-0.png🤶https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/life-3.png🧙‍♂️https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/internet-trye.png🌲https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/main_fon.png🏠https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/fon_to_game-svechenie-svechenie.png💧https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/custom_drop.png🧊https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/custom_drop2.png🖐️https://raw.githubusercontent.com/VAnVAn-art/gachi-textures/main/pers.png🍫#000000🍅GACHI_BOMB
+    </textarea>
+    
+    <button onclick="copyText()" id="copyBtn">Копировать ссылку</button>
+
+    <script>
+        function copyText() {
+            var copyText = document.getElementById("packText");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value).then(() => {
+                var btn = document.getElementById("copyBtn");
+                btn.innerHTML = "✅ Скопировано!";
+                btn.classList.add("success");
+                setTimeout(function() { btn.innerHTML = "Копировать ссылку"; btn.classList.remove("success"); }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
